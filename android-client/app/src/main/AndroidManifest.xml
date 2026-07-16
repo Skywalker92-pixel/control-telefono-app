@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Declaración de permisos de red y SMS -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.READ_SMS" />
+
+    <!-- Usamos un tema nativo del sistema que no requiere librerías adicionales -->
+    <application
+        android:allowBackup="true"
+        android:label="Lab Control App"
+        android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
+
+        <!-- Pantalla Principal -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Servicio de fondo -->
+        <service
+            android:name=".ConnectionService"
+            android:enabled="true"
+            android:exported="false" 
+            android:foregroundServiceType="specialUse"/>
+
+    </application>
+</manifest>
